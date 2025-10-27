@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actividad 9 - Proyecto JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f7f7fb; color:#111; }
+    .container { max-width:900px; margin:0 auto; background:white; padding:20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+    header { text-align:center; }
+    .login { border:1px solid #ddd; padding:15px; border-radius:6px; margin-bottom:18px; }
+    .hidden { display:none; }
+    label { display:block; margin-top:8px; }
+    input[type="text"], input[type="password"], textarea, select { width:100%; padding:8px; margin-top:6px; box-sizing:border-box; border-radius:4px; border:1px solid #ccc; }
+    button { padding:10px 14px; border-radius:6px; border:none; cursor:pointer; margin-top:8px; }
+    .btn-primary { background:#3b82f6; color:white; }
+    .btn-secondary { background:#10b981; color:white; }
+    .items { margin-top:12px; }
+    .item { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+    .result { margin-top:12px; padding:12px; border-radius:6px; background:#eef2ff; }
+    .media { margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Proyecto: Tienda simple - Actividad 9</h1>
+      <p>Login requerido (usuario: <strong>alumno</strong>, contraseña: <strong>2025</strong>)</p>
+    </header>
+
+    <!-- Sección de login -->
+    <section class="login" id="loginSection">
+      <h3>Login</h3>
+      <label>Usuario
+        <input type="text" id="username" placeholder="usuario">
+      </label>
+      <label>Contraseña
+        <input type="password" id="password" placeholder="contraseña">
+      </label>
+      <button id="loginBtn" class="btn-primary">Ingresar</button>
+      <button id="demoBtn" class="btn-secondary">Demo (autologin)</button>
+    </section>
+
+    <!-- Sección principal -->
+    <section id="mainApp" class="hidden">
+      <h3>Calculadora de compra</h3>
+      <p>Agrega productos, selecciona opciones y calcula el total.</p>
+
+      <div class="items" id="itemsContainer">
+        <!-- productos generados con JS -->
+      </div>
+
+      <button id="addItemBtn">Agregar producto</button>
+      <button id="calcBtn" class="btn-primary">Calcular total</button>
+      <button id="clearBtn" class="btn-secondary">Limpiar</button>
+
+      <label>Tipo de envío:
+        <select id="shipping">
+          <option value="0">Recogida en tienda - Q0</option>
+          <option value="20">Envío nacional - Q20</option>
+          <option value="60">Envío express - Q60</option>
+        </select>
+      </label>
+
+      <label>
+        <input type="checkbox" id="applyDiscount"> Aplicar descuento estudiante (10%)
+      </label>
+
+      <p>Método de pago:</p>
+      <label><input type="radio" name="pay" value="cash" checked> Efectivo</label>
+      <label><input type="radio" name="pay" value="card"> Tarjeta (+2% recargo)</label>
+
+      <div class="result" id="resultBox">
+        <strong>Total: </strong><span id="totalText">Q0.00</span>
+        <div id="breakdown"></div>
+      </div>
+
+      <div class="media">
+        <h4>Imágenes y video</h4>
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640" 
+             alt="producto" style="max-width:320px; display:block; margin-bottom:8px;">
+        <video width="320" controls>
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Tu navegador no soporta el video.
+        </video>
+      </div>
+
+      <h4>Notas del pedido</h4>
+      <textarea id="notes" rows="3" placeholder="Escribe tus notas aquí..."></textarea>
+      <button id="showMessage">Mostrar mensaje</button>
+    </section>
+
+    <footer style="margin-top:18px; font-size:13px; color:#555;">
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
